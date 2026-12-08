@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#17191d">
+    <meta name="description" content="A simple, private shopping list that works offline.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Goodlist">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <title>Goodlist — Shopping lists</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Goodlist home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="m8 16 5 5L24 10"/></svg>
+          </span>
+          <span>goodlist</span>
+        </a>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">Your lists, simplified.</h1>
+      </section>
+
+      <section class="list-section" aria-label="Your shopping lists">
+        <div class="list-controls">
+          <nav class="view-switch" aria-label="List view">
+            <button type="button" class="view-button" data-view="single" aria-pressed="true">One list</button>
+            <button type="button" class="view-button" data-view="overview" aria-pressed="false">All lists</button>
+          </nav>
+          <button class="text-button" id="new-list-button" type="button">
+            <span aria-hidden="true">＋</span> New list
+          </button>
+        </div>
+      </section>
+
+      <div class="view-screen" id="single-list-screen">
+        <div class="list-tabs" id="list-tabs" role="tablist" aria-label="Shopping lists"></div>
+        <section class="shopping-card" aria-labelledby="active-list-name">
+          <div class="card-heading">
+            <div class="list-title-line">
+              <h2 id="active-list-name">Groceries</h2>
+            </div>
+            <div class="card-heading-actions">
+              <button class="manage-list-button" id="active-manage-list" type="button" aria-label="Manage list">⋯</button>
+            </div>
+          </div>
+
+          <form class="add-form" id="add-form">
+            <label class="sr-only" for="item-input">Add an item</label>
+            <span class="input-plus" aria-hidden="true">＋</span>
+            <input id="item-input" name="item" type="text" placeholder="Add something to your list..." maxlength="80" autocomplete="off" required>
+            <button class="add-button" type="submit" aria-label="Add item">Add</button>
+          </form>
+
+          <div class="items-area">
+            <ul class="items-list" id="items-list" aria-label="Shopping items"></ul>
+            <section class="checked-items-section" id="checked-items-section" aria-label="Checked items" hidden>
+              <div class="checked-items-heading">
+                <h3>Checked</h3>
+              </div>
+              <ul class="items-list" id="checked-items-list" aria-label="Checked shopping items"></ul>
+            </section>
+            <div class="empty-state" id="empty-state">
+              <span class="empty-illustration" aria-hidden="true">✦</span>
+              <h3>Nothing on the list yet</h3>
+              <p>Add your first item above and you’re all set.</p>
+            </div>
+          </div>
+
+          <footer class="card-footer">
+            <button class="clear-button" id="clear-checked" type="button" disabled>
+              Remove checked
+            </button>
+          </footer>
+        </section>
+      </div>
+
+      <section class="overview-screen" id="overview-screen" aria-label="All shopping lists" hidden>
+        <div class="overview-grid" id="overview-lists"></div>
+      </section>
+
+      <footer class="app-footer">
+        <p class="privacy-note"><span aria-hidden="true">♡</span> Just for you. Your lists stay on this device.</p>
+        <p class="footer-tag" id="install-hint">@kchen2241</p>
+      </footer>
+    </main>
+
+    <dialog class="list-dialog" id="list-dialog" aria-labelledby="dialog-title">
+      <form method="dialog" class="dialog-close-form">
+        <button class="close-button" aria-label="Close dialog">×</button>
+      </form>
+      <div class="dialog-icon" aria-hidden="true">✦</div>
+      <h2 id="dialog-title">Make a new list</h2>
+      <p>Give this list a name so everything has its place.</p>
+      <form id="create-list-form">
+        <label for="list-name-input">List name</label>
+        <input id="list-name-input" name="listName" type="text" placeholder="e.g. Weekend picnic" maxlength="32" autocomplete="off" required>
+        <div class="dialog-actions">
+          <button class="cancel-button" id="cancel-dialog" type="button">Cancel</button>
+          <button class="create-button" type="submit">Create list</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="list-dialog" id="manage-list-dialog" aria-labelledby="manage-dialog-title">
+      <form method="dialog" class="dialog-close-form">
+        <button class="close-button" aria-label="Close dialog">×</button>
+      </form>
+      <div class="dialog-icon" aria-hidden="true">≡</div>
+      <h2 id="manage-dialog-title">Manage list</h2>
+      <p>Rename this list or remove it and its items.</p>
+      <form id="rename-list-form">
+        <label for="rename-list-input">List name</label>
+        <input id="rename-list-input" name="listName" type="text" maxlength="32" autocomplete="off" required>
+        <div class="dialog-actions">
+          <button class="cancel-button" id="cancel-manage-dialog" type="button">Cancel</button>
+          <button class="create-button" type="submit">Save name</button>
+        </div>
+      </form>
+      <div class="delete-list-section">
+        <button class="delete-list-button" id="delete-list-button" type="button">Delete list</button>
+        <p id="delete-list-note" hidden>You need to keep at least one list.</p>
+      </div>
+    </dialog>
+
+    <dialog class="list-dialog delete-confirm-dialog" id="delete-confirm-dialog" aria-labelledby="delete-confirm-title">
+      <form method="dialog" class="dialog-close-form">
+        <button class="close-button" aria-label="Close dialog">×</button>
+      </form>
+      <h2 id="delete-confirm-title">Delete this list?</h2>
+      <p id="delete-confirm-message">This will also delete its items.</p>
+      <div class="dialog-actions">
+        <button class="cancel-button" id="cancel-delete-confirm" type="button">Keep list</button>
+        <button class="confirm-delete-button" id="confirm-delete-list" type="button">Delete list</button>
+      </div>
+    </dialog>
+
+    <div class="visually-hidden" id="announcements" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
