@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Goodlist — Shopping lists",
+  "short_name": "Goodlist",
+  "description": "A simple, private shopping list that works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17191d",
+  "theme_color": "#17191d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
