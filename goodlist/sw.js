@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "goodlist-shell-v36";
+const CACHE_NAME = "goodlist-shell-v37";
 const APP_SHELL = [
   "./",
   "./index.html",

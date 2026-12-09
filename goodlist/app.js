@@ -16,6 +16,8 @@
   const elements = {
     tabs: document.querySelector("#list-tabs"),
     viewButtons: document.querySelectorAll(".view-button"),
+    shell: document.querySelector(".app-shell"),
+    shoppingCard: document.querySelector(".shopping-card"),
     singleScreen: document.querySelector("#single-list-screen"),
     overviewScreen: document.querySelector("#overview-screen"),
     overviewLists: document.querySelector("#overview-lists"),
@@ -103,6 +105,22 @@
 
   function activeList() {
     return state.lists.find(list => list.id === state.activeListId) || state.lists[0];
+  }
+
+  function selectList(listId) {
+    if (state.activeListId === listId || !state.lists.some(list => list.id === listId)) return;
+    state.activeListId = listId;
+    saveState();
+    render();
+    elements.shell.scrollTop = 0;
+  }
+
+  function selectAdjacentList(direction) {
+    const activeIndex = state.lists.findIndex(list => list.id === state.activeListId);
+    const nextList = state.lists[activeIndex + direction];
+    if (!nextList) return;
+    selectList(nextList.id);
+    announce(`${nextList.name} list selected.`);
   }
 
   function announce(message) {
@@ -403,11 +421,7 @@
       const name = document.createElement("span");
       name.textContent = current.name;
       tab.append(name);
-      tab.addEventListener("click", () => {
-        state.activeListId = current.id;
-        saveState();
-        render();
-      });
+      tab.addEventListener("click", () => selectList(current.id));
       elements.tabs.append(tab);
     });
 
@@ -424,6 +438,37 @@
     elements.empty.hidden = list.items.length > 0;
     elements.clear.disabled = checkedCount === 0;
   }
+
+  let swipeStart = null;
+  elements.shoppingCard.addEventListener("touchstart", event => {
+    if (state.lists.length < 2 || event.touches.length !== 1) {
+      swipeStart = null;
+      return;
+    }
+    if (event.target.closest("button, input, select, textarea, a")) {
+      swipeStart = null;
+      return;
+    }
+    const touch = event.touches[0];
+    swipeStart = { x: touch.clientX, y: touch.clientY };
+  }, { passive: true });
+
+  elements.shoppingCard.addEventListener("touchend", event => {
+    if (!swipeStart || event.changedTouches.length !== 1) {
+      swipeStart = null;
+      return;
+    }
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - swipeStart.x;
+    const deltaY = touch.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(deltaX) < 55 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return;
+    selectAdjacentList(deltaX < 0 ? 1 : -1);
+  }, { passive: true });
+
+  elements.shoppingCard.addEventListener("touchcancel", () => {
+    swipeStart = null;
+  }, { passive: true });
 
   elements.viewButtons.forEach(button => {
     button.addEventListener("click", () => {
