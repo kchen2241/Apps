@@ -1,13 +1,16 @@
 "use strict";
 
-const CACHE_NAME = "goodlist-shell-v30";
+const CACHE_NAME = "goodlist-shell-v31";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./apple-touch-icon.png",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
