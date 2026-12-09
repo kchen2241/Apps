@@ -123,6 +123,15 @@
     announce(`${nextList.name} list selected.`);
   }
 
+  function setViewMode(viewMode) {
+    if (viewMode !== "single" && viewMode !== "overview") return;
+    if (state.viewMode === viewMode) return;
+    state.viewMode = viewMode;
+    saveState();
+    render();
+    elements.shell.scrollTop = 0;
+  }
+
   function announce(message) {
     elements.announcements.textContent = "";
     requestAnimationFrame(() => { elements.announcements.textContent = message; });
@@ -470,11 +479,39 @@
     swipeStart = null;
   }, { passive: true });
 
+  let outsideSwipeStart = null;
+  elements.shell.addEventListener("touchstart", event => {
+    if (event.touches.length !== 1 ||
+        event.target.closest("button, input, select, textarea, a, [contenteditable='true'], .shopping-card")) {
+      outsideSwipeStart = null;
+      return;
+    }
+    const touch = event.touches[0];
+    outsideSwipeStart = { x: touch.clientX, y: touch.clientY };
+  }, { passive: true });
+
+  elements.shell.addEventListener("touchend", event => {
+    if (!outsideSwipeStart || event.changedTouches.length !== 1) {
+      outsideSwipeStart = null;
+      return;
+    }
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - outsideSwipeStart.x;
+    const deltaY = touch.clientY - outsideSwipeStart.y;
+    outsideSwipeStart = null;
+    if (Math.abs(deltaX) < 55 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return;
+    const nextView = state.viewMode === "single" ? "overview" : "single";
+    setViewMode(nextView);
+    announce(nextView === "overview" ? "All lists shown." : "One list shown.");
+  }, { passive: true });
+
+  elements.shell.addEventListener("touchcancel", () => {
+    outsideSwipeStart = null;
+  }, { passive: true });
+
   elements.viewButtons.forEach(button => {
     button.addEventListener("click", () => {
-      state.viewMode = button.dataset.view;
-      saveState();
-      render();
+      setViewMode(button.dataset.view);
     });
   });
 
