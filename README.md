@@ -1,6 +1,6 @@
 # Apps
 
-IOS only web apps
+Web apps
 
 ## How to Use
 1. Open **(https://kchen2241.github.io/Apps/)** in **Safari**.
