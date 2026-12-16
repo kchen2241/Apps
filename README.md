@@ -51,8 +51,7 @@ treasure to place in the garden.
 
 Sign up with a unique name and password. Names are case-insensitive, 3–32
 characters long, and use letters, numbers, underscores, or hyphens (starting
-with a letter or number). Choose to add your email to your account or sign up without an email.
-Emails can be changed in the settings.
+with a letter or number). Keep your passwords safe, no email resets.
 
 New accounts start at 50% stability. Existing gardens keep their progress.
 Signed-in users can permanently delete their account and synced garden from the
